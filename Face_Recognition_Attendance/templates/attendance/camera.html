@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Live Recognition{% endblock %}
+
+{% block heading %}Live Face Recognition{% endblock %}
+
+{% block content %}
+<div class="welcome">
+    <div>
+        <h2>Live Attendance Camera</h2>
+        <p>Recognized active people are checked in automatically once per day.</p>
+    </div>
+    <span class="status-pill">Browser Camera</span>
+</div>
+
+<div class="camera-layout">
+    <div class="panel camera-panel">
+        <div class="video-wrap">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="camera-actions">
+            <button id="start" class="btn btn-primary">Start Camera</button>
+            <button id="stop" class="btn btn-outline-secondary" disabled>
+                Stop Camera
+            </button>
+        </div>
+
+        <p id="status" class="muted mt-3">
+            Press Start Camera and allow browser access.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h5>Detection Results</h5>
+
+        <div class="result-count">
+            <span id="faceCount">0</span>
+            <small>FACES IN FRAME</small>
+        </div>
+
+        <div id="results" class="results-list">
+            <p class="muted">No faces detected yet.</p>
+        </div>
+
+        <div class="notice">
+            LBPH distance less than or equal to 70 is the starter match threshold.
+            Lower is generally a closer match, not a probability.
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.DETECT_URL = "{% url 'detect_api' %}";
+</script>
+<script src="/static/js/camera.js"></script>
+{% endblock %}

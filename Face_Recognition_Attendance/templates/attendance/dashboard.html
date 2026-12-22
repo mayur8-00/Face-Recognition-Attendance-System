@@ -1,0 +1,73 @@
+{% extends "base.html" %} {% block title %}Dashboard | FaceAttend{% endblock %}
+{% block heading %}Dashboard{% endblock %} {% block content %}
+
+<div class="welcome">
+  <div>
+    <h2>Good day, {{ request.user.username }} 👋</h2>
+    <p>Here's what's happening with your attendance system.</p>
+  </div>
+  <a class="btn btn-primary" href="/camera/">Open live camera →</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>ACTIVE PEOPLE</span>
+      <h2>{{ people_count }}</h2>
+      <small>Registered profiles</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>ATTENDANCE TODAY</span>
+      <h2>{{ today_count }}</h2>
+      <small>Unique check-ins today</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>FACE SAMPLES</span>
+      <h2>{{ sample_count }}</h2>
+      <small>Enrollment images stored</small>
+    </div>
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-head">
+    <div>
+      <h5>Recent attendance</h5>
+      <p>Latest recognized check-ins</p>
+    </div>
+    <a href="/attendance/">View all</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>PERSON</th>
+          <th>EMPLOYEE ID</th>
+          <th>DATE</th>
+          <th>CHECK IN</th>
+          <th>LBPH DISTANCE</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in recent %}
+        <tr>
+          <td>{{ item.person.full_name }}</td>
+          <td>{{ item.person.employee_id }}</td>
+          <td>{{ item.date }}</td>
+          <td>{{ item.check_in|date:"H:i:s" }}</td>
+          <td>{{ item.confidence|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center muted">
+            No attendance records yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

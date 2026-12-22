@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enroll Face | FaceAttend{% endblock %}
+
+{% block heading %}Face Enrollment{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h2>Enroll {{ person.full_name }}</h2>
+        <p>
+            Employee ID: {{ person.employee_id }}.
+            Capture 5–10 varied face samples.
+        </p>
+    </div>
+
+    <a href="/people/" class="btn btn-light">
+        Back
+    </a>
+</div>
+
+<div class="camera-layout">
+
+    <div class="panel camera-panel">
+
+        <video id="video" autoplay playsinline muted></video>
+
+        <canvas id="canvas" hidden></canvas>
+
+        <div class="camera-actions">
+
+            <button id="start" class="btn btn-primary">
+                Start Camera
+            </button>
+
+            <button id="capture" class="btn btn-outline-primary" disabled>
+                Capture Sample
+            </button>
+
+            <button id="submit" class="btn btn-success" disabled>
+                Save Samples & Train
+            </button>
+
+        </div>
+
+        <p id="status" class="muted mt-3">
+            Allow camera permission, then capture at least 3 samples.
+        </p>
+
+        <p>
+            Samples captured:
+            <strong id="sampleCount">0</strong>
+        </p>
+
+    </div>
+
+    <div class="panel">
+
+        <h5>Enrollment Tips</h5>
+
+        <ul class="tip-list">
+            <li>Use even lighting.</li>
+            <li>Keep one face in the frame.</li>
+            <li>Look straight, then slightly turn your head.</li>
+            <li>Avoid strong backlighting.</li>
+            <li>Capture at least 3 samples; 5–10 recommended.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    window.ENROLL_URL = "{% url 'enroll_api' person.id %}";
+</script>
+
+<script src="/static/js/enroll.js"></script>
+
+{% endblock %}
